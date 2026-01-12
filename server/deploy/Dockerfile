@@ -1,11 +1,15 @@
 # build stage
-FROM eclipse-temurin:21-jdk-jammy AS builder
+FROM eclipse-temurin:17-jdk-jammy AS builder
 WORKDIR /app
 COPY . .
-RUN ./gradlew build
+
+ENV GRADLE_OPTS="-Dorg.gradle.daemon=false -Dorg.gradle.jvmargs=-Xmx1g -Dfile.encoding=UTF-8"
+ENV _JAVA_OPTIONS="-XX:TieredStopAtLevel=1 -Xmx1g"
+
+RUN ./gradlew clean build --no-daemon -Dorg.gradle.daemon=false -x test
 
 # run stage
-FROM eclipse-temurin:21-jre-jammy AS runner
+FROM eclipse-temurin:17-jre-jammy AS runner
 ENV PROFILE "dev"
 ENV MYSQL_HOST "localhost"
 ENV DB_USERNAME "user"
