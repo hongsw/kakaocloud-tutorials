@@ -14,11 +14,9 @@ spec:
     spec:
       containers:
       - name: server
-        image: kc-jb-jj-project-00.kr-gov-central-1.kcr.dev/tutorial/kakaocloud-library-server:latest
+        image: lachelngose/kakaocloud-library-server:1.0
         env:
         - name: PROFILE
           value: "local"
         ports:
         - containerPort: 8080
-      imagePullSecrets:
-      - name: kc-cr-secret

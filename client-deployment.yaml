@@ -14,11 +14,9 @@ spec:
     spec:
       containers:
       - name: client
-        image: kc-jb-jj-project-00.kr-gov-central-1/tutorial/kakaocloud-library-client:latest
+        image: lachelngose/kakaocloud-library-client:1.0
         env:
         - name: SERVER_ENDPOINT
           value: "http://server-service.my-library.svc.cluster.local:8080"
         ports:
         - containerPort: 80
-      imagePullSecrets:
-      - name: kc-cr-secret
